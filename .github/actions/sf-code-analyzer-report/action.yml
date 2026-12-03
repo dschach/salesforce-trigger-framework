@@ -97,7 +97,18 @@ runs:
                 --arg server "$GITHUB_SERVER_URL" \
                 --arg repo "$GITHUB_REPOSITORY" \
                 --arg sha "$GITHUB_SHA" '
-            def cell: (. // "") | tostring | gsub("\\|"; "\\|") | gsub("<"; "&lt;") | gsub("\r?\n"; "<br>");
+            # nomention: an @word, such as @IsTest in a PMD message, shows as inline
+            # code, so that GitHub does not make it a mention of a user. The word
+            # itself does not change, and an @word already in backticks, or in an
+            # email address, is left as it is.
+            def nomention:
+              split("`") as $p | ($p | length) as $n
+              | [range(0; $n) as $k
+                  | if $k % 2 == 1 and ($n % 2 == 1 or $k != $n - 1) then $p[$k]
+                    else $p[$k] | gsub("(?<![A-Za-z0-9_.@/])(?<m>@[A-Za-z0-9_](?:[A-Za-z0-9_./-]*[A-Za-z0-9_])?)"; "<code>\(.m)</code>")
+                    end]
+              | join("`");
+            def cell: (. // "") | tostring | gsub("\\|"; "\\|") | gsub("<"; "&lt;") | gsub("\r?\n"; "<br>") | nomention;
             def repo_path: (. // "") | sub("^delta/"; "");
             def link_path: split("/") | map(@uri) | join("/");
             # The folders that every path in the list starts with

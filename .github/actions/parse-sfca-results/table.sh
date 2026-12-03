@@ -18,12 +18,23 @@ table=$(
   echo "| ---- | ---- | ---- | -------- | ------- |"
   if [ -f "$file" ]; then
     jq -r '
+			# nomention: an @word, such as @IsTest in a PMD message, shows as inline
+			# code, so that GitHub does not make it a mention of a user. The word
+			# itself does not change, and an @word already in backticks, or in an
+			# email address, is left as it is.
+			def nomention:
+				split("`") as $p | ($p | length) as $n
+				| [range(0; $n) as $k
+					| if $k % 2 == 1 and ($n % 2 == 1 or $k != $n - 1) then $p[$k]
+						else $p[$k] | gsub("(?<![A-Za-z0-9_.@/])(?<m>@[A-Za-z0-9_](?:[A-Za-z0-9_./-]*[A-Za-z0-9_])?)"; "<code>\(.m)</code>")
+						end]
+				| join("`");
 			.violations
 			| map(. as $v | ($v.locations[$v.primaryLocationIndex]) as $loc
 				| { file: $loc.file, line: $loc.startLine, rule: $v.rule, severity: $v.severity, message: $v.message })
 			| sort_by(.file, .line)
 			| .[]
-			| "| \(.file) | \(.line) | \(.rule) | \(.severity) | \(.message | gsub("\\|"; "\\|") | gsub("\n"; " ")) |"
+			| "| \(.file) | \(.line) | \(.rule) | \(.severity) | \(.message | gsub("\\|"; "\\|") | gsub("\n"; " ") | nomention) |"
 		' "$file"
   fi
 )
