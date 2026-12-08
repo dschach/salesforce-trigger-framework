@@ -1,0 +1,39 @@
+# The configuration of Salesforce Documenter (the npm package sfdox) for this repository.
+# A setting that is not in this file uses its default.
+
+site:
+  title: Salesforce Trigger Framework
+  # The address of the project root on GitHub. Each class, member, and trigger gets a link to its line of the source.
+  repositoryUrl: https://github.com/dschach/salesforce-trigger-framework/blob/main
+  # The folder docs has the ApexDox site, so the built site goes to another folder.
+  siteDir: site
+  # The home page of the site is the README, as written.
+  homePage: README.md
+
+# The folder sample-handler is not a package directory of sfdx-project.json, so the 2 folders are named here.
+sources:
+  - path: force-app
+  - path: sample-handler
+
+apex:
+  groups:
+    # The framework is first, and the sample is second.
+    order:
+      - Trigger Handler
+      - SampleTriggerHandler
+    # The page of the sample group starts with the README of the sample.
+    descriptions:
+      SampleTriggerHandler: sample-handler/README.md
+    pages:
+      SampleTriggerHandler:
+        title: Sample Trigger Handler
+
+# Each file of this list is a page of the site. A file that is not in this list is not a page.
+pages:
+  - id: deploy
+    source: DEPLOY.md
+    title: Deploy
+  - id: changelog
+    source: CHANGELOG.md
+  - id: contributing
+    source: CONTRIBUTING.md
