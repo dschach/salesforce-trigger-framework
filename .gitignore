@@ -33,3 +33,8 @@ tests/
 
 # Code Analyzer reports
 sfca/
+
+# Files that Salesforce Documenter and Zensical write
+/docs_src/
+/zensical.toml
+/site/
