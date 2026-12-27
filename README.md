@@ -94,8 +94,7 @@ Most important, the framework is small and simple to use.
 To create a trigger handler, create a class that extends [TriggerHandler.cls](https://github.com/dschach/salesforce-trigger-framework/blob/main/force-app/main/default/classes/TriggerHandler.cls). This is an example Opportunity trigger handler:
 
 ```apex
-public inherited sharing class OpportunityTriggerHandler extends TriggerHandler {
-}
+public inherited sharing class OpportunityTriggerHandler extends TriggerHandler {}
 ```
 
 To add logic to a trigger context, override the method of that context in the handler. This handler has logic for before update and after update.

@@ -25,4 +25,4 @@ sfca/
 # Release Please writes the changelog
 CHANGELOG.md
 
-.husky/
+.husky/_
