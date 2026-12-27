@@ -263,17 +263,14 @@ public inherited sharing abstract class TriggerHandler {
 		if (isLimitsOn()) {
 			log(
 				LoggingLevel.DEBUG,
-				String.format(
-					'{0} on {1} ({2}/{3} queries) and ({4}/{5} DML calls)',
-					new List<String>{
-						triggerEvent.name(),
-						getHandlerName(),
-						Limits.getQueries() + '',
-						Limits.getLimitQueries() + '',
-						Limits.getDmlStatements() + '',
-						Limits.getLimitDmlStatements() + ''
-					}
-				)
+				String.format('{0} on {1} ({2}/{3} queries) and ({4}/{5} DML calls)', new List<String>{
+					triggerEvent.name(),
+					getHandlerName(),
+					Limits.getQueries() + '',
+					Limits.getLimitQueries() + '',
+					Limits.getDmlStatements() + '',
+					Limits.getLimitDmlStatements() + ''
+				})
 			);
 		}
 		if (isDebugOn()) {
@@ -1107,50 +1104,43 @@ public inherited sharing abstract class TriggerHandler {
 	 * Runs in the before insert context. Override it in the handler. The base method does nothing.
 	 * @since 1.0.0
 	 */
-	protected virtual void beforeInsert() {
-	}
+	protected virtual void beforeInsert() {}
 
 	/**
 	 * Runs in the before update context. Override it in the handler. The base method does nothing.
 	 * @since 1.0.0
 	 */
-	protected virtual void beforeUpdate() {
-	}
+	protected virtual void beforeUpdate() {}
 
 	/**
 	 * Runs in the before delete context. Override it in the handler. The base method does nothing.
 	 * @since 1.0.0
 	 */
-	protected virtual void beforeDelete() {
-	}
+	protected virtual void beforeDelete() {}
 
 	/**
 	 * Runs in the after insert context. Override it in the handler. The base method does nothing.
 	 * @since 1.0.0
 	 */
-	protected virtual void afterInsert() {
-	}
+	protected virtual void afterInsert() {}
 
 	/**
 	 * Runs in the after update context. Override it in the handler. The base method does nothing.
 	 * @since 1.0.0
 	 */
-	protected virtual void afterUpdate() {
-	}
+	protected virtual void afterUpdate() {}
 
 	/**
 	 * Runs in the after delete context. Override it in the handler. The base method does nothing.
 	 * @since 1.0.0
 	 */
-	protected virtual void afterDelete() {
-	}
+	protected virtual void afterDelete() {}
 
 	/**
 	 * Runs in the after undelete context. Override it in the handler. The base method does nothing.
 	 * @since 1.0.0
 	 */
-	protected virtual void afterUndelete() {
-	}
+	protected virtual void afterUndelete() {}
 
 	/**
 	 * Runs after the context method returns, in all trigger contexts. It also runs in a context that the handler does not override.
@@ -1173,8 +1163,7 @@ public inherited sharing abstract class TriggerHandler {
 	 *   }
 	 * }
 	 */
-	protected virtual void andFinally() {
-	}
+	protected virtual void andFinally() {}
 
 	// inner classes
 
@@ -1514,6 +1503,5 @@ public inherited sharing abstract class TriggerHandler {
 	 * @author {@link [David Schach](https://github.com/dschach)}
 	 * @since 1.0.0
 	 */
-	public class TriggerHandlerException extends Exception {
-	}
+	public class TriggerHandlerException extends Exception {}
 }

@@ -19,5 +19,6 @@
   "codeAnalyzer.ruleSelectors": "(pmd,cpd,sfge,regex):(Recommended,Custom)",
   "codeAnalyzer.severity 1": "Error",
   "codeAnalyzer.severity 2": "Error",
-  "codeAnalyzer.severity 5": "Info"
+  "codeAnalyzer.severity 5": "Info",
+  "xml.workspaceIndex.enabled": true
 }

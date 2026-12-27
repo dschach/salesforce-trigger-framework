@@ -1228,8 +1228,7 @@ private inherited sharing class TriggerHandlerTest {
 	 * @author {@link [David Schach](https://github.com/dschach)}
 	 * @since 1.4.2
 	 */
-	private class TestHandlerException extends Exception {
-	}
+	private class TestHandlerException extends Exception {}
 
 	/**
 	 * The test handler. Each override writes to the call log.
@@ -1336,6 +1335,5 @@ private inherited sharing class TriggerHandlerTest {
 	 * @author {@link [David Schach](https://github.com/dschach)}
 	 * @since 2.0.0
 	 */
-	private class UntypedHandler extends TriggerHandler {
-	}
+	private class UntypedHandler extends TriggerHandler {}
 }
